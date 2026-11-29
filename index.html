@@ -502,7 +502,15 @@ footer {
     <option>Sales-focused — drive purchases</option>
   </select>
 </div>
+<div class="field">
+  <label>Specific product name</label>
+  <input id="captionProduct" placeholder="Example: Oversized graphic hoodie">
+</div>
 
+<div class="field">
+  <label>Product features</label>
+  <textarea id="captionFeatures" placeholder="Example: Embroidered logo, heavyweight cotton, relaxed fit"></textarea>
+</div>
 <div class="field">
   <label>How many captions?</label>
   <select id="captionCount">
@@ -892,6 +900,8 @@ Create ${document.getElementById("captionCount").value} original captions.
 
 Platform: ${document.getElementById("captionPlatform").value}
 Content type: ${document.getElementById("captionType").value}
+Product name: ${document.getElementById("captionProduct").value || "Not provided"}
+Product features: ${document.getElementById("captionFeatures").value || "Not provided"}
 Caption style: ${document.getElementById("captionStyle").value}
 
 For each caption include:
@@ -903,6 +913,8 @@ For each caption include:
 6. Make the customer want to learn more or shop, without inventing discounts, scarcity, or product claims.
 Make every caption original, specific and ready to publish.
 Do not invent product details or brand claims.
+Use the supplied product name and features when writing each caption.
+If product details are missing, use general brand messaging instead of inventing specifics.
 `,
     ideas: `
 Create 15 original social media content ideas.
