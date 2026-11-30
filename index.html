@@ -954,7 +954,53 @@ Make the response organized, practical and useful.
   try {
     const answer = await askAI(prompt);
 
-    brandResult.textContent = answer;
+    let qcReport = "";
+
+    if (task === "captions") {
+      try {
+        const qcPrompt = `
+You are Roman AI Caption Quality Control.
+
+Review the following generated captions.
+
+Evaluate:
+1. Product accuracy.
+2. Opening hook strength.
+3. Sales effectiveness.
+4. Originality and repetition.
+5. Call to action.
+6. Platform suitability.
+7. Unsupported product claims.
+
+Only use the supplied product information.
+Do not assume unprovided product features are true.
+
+Give:
+- Overall quality score out of 100.
+- Individual scores for each caption.
+- Any unsupported claims.
+- Repetition warnings.
+- Specific improvement suggestions.
+
+Do not invent product details.
+Do not silently change the original captions.
+
+GENERATED CAPTIONS:
+${answer}
+
+Return a clearly organized quality report.
+`;
+
+        qcReport = await askAI(qcPrompt);
+
+      } catch (qcError) {
+        qcReport = "Quality Control review unavailable: " +
+          qcError.message;
+      }
+    }
+
+    brandResult.textContent = answer +
+  (qcReport ? "\n\n========== CAPTION QUALITY CONTROL ==========\n\n" + qcReport : "");
 
     document.getElementById("brandTools").hidden = false;
 
