@@ -927,7 +927,7 @@ content strategy and suggested next steps.
 `
   };
 
-  const prompt = `
+ const prompt = `
 You are Roman AI, a professional brand and marketing assistant.
 
 Use only the supplied information.
@@ -993,7 +993,7 @@ RETURN:
 Approve only if all captions meet accuracy standards and have usable CTAs.
 
 CAPTIONS:
-${answer}
+${answer.slice(-1100)}
 `;
 
 
