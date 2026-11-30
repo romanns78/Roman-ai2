@@ -961,42 +961,41 @@ Make the response organized, practical and useful.
         
 
 
+
 const qcPrompt = `
-You are Roman AI Quality Control.
+You are Roman AI Quality Control. Audit ALL captions provided.
 
-Audit these captions strictly.
-
-Score each caption from 0-100 based on:
-1. Product accuracy.
-2. Hook strength.
-3. Originality.
-4. Sales effectiveness.
-5. Call to action.
-6. Platform suitability.
+Score each caption from 0-100 for:
+- Product accuracy
+- Hook strength
+- Originality
+- Sales effectiveness
+- CTA quality
+- Platform suitability
 
 STRICT RULES:
-- Never approve invented product features.
-- Never invent discounts or promotions.
-- Never imply limited stock or scarcity without proof.
-- Never invent customer reviews or testimonials.
+- Never approve invented product features, prices, discounts, reviews, or scarcity.
 - Flag unsupported claims.
-- Do not recommend improvements containing unsupported claims.
-- Missing information must be identified.
-- Use consistent scoring standards.
+- Do not penalize missing product details if no unsupported claims are made.
+- Check the COMPLETE CTA. A CTA is valid if it gives a clear action. Do not call a complete CTA truncated.
+- Review EVERY caption. Do not stop after the first.
+- Do not invent improvements or rewrite captions.
 
-Return:
-1. Overall score.
-2. Individual caption scores.
-3. Accuracy warnings.
-4. Repetition warnings.
-5. Improvement suggestions.
+RETURN:
+1. Individual score for EVERY caption.
+2. Accuracy warnings.
+3. Repetition warnings.
+4. Specific improvements.
+5. Overall score.
+6. FINAL STATUS: APPROVED or REJECTED.
+7. Explain the exact reason for rejection, if rejected.
 
-Do not rewrite the original captions.
-The user must approve all changes.
+Approve only if all captions meet accuracy standards and have usable CTAs.
 
 CAPTIONS:
-${answer.slice(0, 1000)}
+${answer}
 `;
+
 
 
 
