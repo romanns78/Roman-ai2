@@ -970,22 +970,54 @@ const captionsOnly = captionStart >= 0
   ? answer.slice(captionStart)
   : answer;
 
+
 const qcPrompt = `
-You are Roman AI Quality Control.
-Review EVERY caption below.
+You are Roman AI Quality Control v1.5.
+Review EVERY caption provided.
 
-Score each caption from 0-100 for accuracy, hook, originality, sales effectiveness, CTA and platform suitability.
+Score each caption from 0-100:
+- Accuracy: 30 points
+- Hook: 15 points
+- Originality: 15 points
+- Sales effectiveness: 15 points
+- CTA: 15 points
+- Platform suitability: 10 points
 
-Flag invented product details, prices, discounts, reviews or scarcity.
-Do not penalize missing information alone.
-A clear shopping instruction is a complete CTA.
-Do not invent facts or rewrite captions.
+ACCURACY RULES:
+- Compare every factual claim against the supplied product information.
+- Flag invented materials, features, prices, discounts, reviews and availability.
+- Missing information alone is not an error.
+- Never assume an unsupported claim is true.
+- Distinguish obvious creative language from factual claims.
+- Phrases like "don't sleep on this" are not proof of limited stock.
+- Do not automatically award 100 accuracy points just because no issue was noticed. Award points based on evidence and explain uncertainty.
 
-Return individual scores, warnings, improvements, overall score and FINAL STATUS: APPROVED or REJECTED. Explain rejections.
+SCORING:
+- Apply the same standards to every caption.
+- Deduct points for repetition, weak hooks and vague CTAs.
+- A clear shopping instruction is a complete CTA.
+- Never invent facts in improvement suggestions.
+- Do not rewrite captions.
+
+RETURN:
+1. Individual category scores.
+2. Total score for each caption.
+3. Accuracy warnings and uncertainty.
+4. Repetition warnings.
+5. Specific improvements.
+6. Overall average score.
+7. FINAL STATUS: APPROVED or REJECTED.
+8. Explain every rejection.
+
+APPROVAL:
+Reject captions containing unsupported factual claims.
+Do not reject captions merely for missing optional information.
+Require complete, usable CTAs.
 
 CAPTIONS:
 ${captionsOnly.slice(0, 1600)}
 `;
+
 
 
 
