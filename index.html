@@ -960,19 +960,44 @@ Make the response organized, practical and useful.
       try {
         
 
+
 const qcPrompt = `
-Review these captions. Score them from 0-100.
+You are Roman AI Quality Control.
 
-Check accuracy, hooks, originality, sales appeal,
-calls to action, repetition and platform suitability.
+Audit these captions strictly.
 
-Flag unsupported product claims.
-Give an overall score, individual scores
-and improvement suggestions.
+Score each caption from 0-100 based on:
+1. Product accuracy.
+2. Hook strength.
+3. Originality.
+4. Sales effectiveness.
+5. Call to action.
+6. Platform suitability.
+
+STRICT RULES:
+- Never approve invented product features.
+- Never invent discounts or promotions.
+- Never imply limited stock or scarcity without proof.
+- Never invent customer reviews or testimonials.
+- Flag unsupported claims.
+- Do not recommend improvements containing unsupported claims.
+- Missing information must be identified.
+- Use consistent scoring standards.
+
+Return:
+1. Overall score.
+2. Individual caption scores.
+3. Accuracy warnings.
+4. Repetition warnings.
+5. Improvement suggestions.
+
+Do not rewrite the original captions.
+The user must approve all changes.
 
 CAPTIONS:
 ${answer.slice(0, 1400)}
 `;
+
 
 
 
