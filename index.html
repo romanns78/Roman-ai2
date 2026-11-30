@@ -959,30 +959,21 @@ Make the response organized, practical and useful.
     if (task === "captions") {
       try {
         
+
 const qcPrompt = `
-Review these generated social media captions.
+Review these captions. Score them from 0-100.
 
-Product: ${document.getElementById("captionProduct").value || "Not provided"}
-Features: ${document.getElementById("captionFeatures").value || "Not provided"}
-Platform: ${document.getElementById("captionPlatform").value}
+Check accuracy, hooks, originality, sales appeal,
+calls to action, repetition and platform suitability.
 
-Score each caption from 0-100 for:
-1. Product accuracy.
-2. Hook strength.
-3. Originality.
-4. Sales effectiveness.
-5. Call to action.
-6. Platform suitability.
-
-Flag invented claims and repetition.
-Never assume missing product details are true.
-
-Return overall score, individual scores,
-problems and improvement suggestions.
+Flag unsupported product claims.
+Give an overall score, individual scores
+and improvement suggestions.
 
 CAPTIONS:
-${answer}
+${answer.slice(0, 1400)}
 `;
+
 
 
         qcReport = await askAI(qcPrompt);
