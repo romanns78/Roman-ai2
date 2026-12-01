@@ -971,52 +971,35 @@ const captionsOnly = captionStart >= 0
   : answer;
 
 
+
 const qcPrompt = `
-You are Roman AI Quality Control v1.5.
-Review EVERY caption provided.
+Roman AI QC v1.5. Review EVERY caption.
 
-Score each caption from 0-100:
-- Accuracy: 30 points
-- Hook: 15 points
-- Originality: 15 points
-- Sales effectiveness: 15 points
-- CTA: 15 points
-- Platform suitability: 10 points
+Score each from 0-100:
+Accuracy 30, Hook 15, Originality 15, Sales 15, CTA 15, Platform 10.
 
-ACCURACY RULES:
-- Compare every factual claim against the supplied product information.
-- Flag invented materials, features, prices, discounts, reviews and availability.
+RULES:
+- Compare factual claims with supplied product details.
+- Flag invented features, materials, prices, discounts, reviews and availability.
 - Missing information alone is not an error.
-- Never assume an unsupported claim is true.
-- Distinguish obvious creative language from factual claims.
-- Phrases like "don't sleep on this" are not proof of limited stock.
-- Do not automatically award 100 accuracy points just because no issue was noticed. Award points based on evidence and explain uncertainty.
-
-SCORING:
-- Apply the same standards to every caption.
-- Deduct points for repetition, weak hooks and vague CTAs.
+- Distinguish creative language from factual claims.
+- "Don't sleep on this" is not proof of limited stock.
+- Do not automatically give perfect accuracy scores.
+- Explain uncertainty and deductions.
+- Apply equal scoring standards.
 - A clear shopping instruction is a complete CTA.
-- Never invent facts in improvement suggestions.
+- Never invent facts in suggestions.
 - Do not rewrite captions.
 
 RETURN:
-1. Individual category scores.
-2. Total score for each caption.
-3. Accuracy warnings and uncertainty.
-4. Repetition warnings.
-5. Specific improvements.
-6. Overall average score.
-7. FINAL STATUS: APPROVED or REJECTED.
-8. Explain every rejection.
+Individual category scores, caption totals, warnings, improvements, overall average and FINAL STATUS: APPROVED or REJECTED. Explain rejection reasons.
 
-APPROVAL:
-Reject captions containing unsupported factual claims.
-Do not reject captions merely for missing optional information.
-Require complete, usable CTAs.
+Reject unsupported factual claims, not missing optional details.
 
 CAPTIONS:
-${captionsOnly.slice(0, 1600)}
+${captionsOnly.slice(0, 1300)}
 `;
+
 
 
 
