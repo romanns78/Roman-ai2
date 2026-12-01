@@ -1008,7 +1008,9 @@ ${captionsOnly.slice(0, 1300)}
 
 
 
-        qcReport = await askAI(qcPrompt);
+        console.log("QC prompt length:", qcPrompt.length);
+
+qcReport = await askAI(qcPrompt);
 
       } catch (qcError) {
         qcReport = "Quality Control review unavailable: " +
