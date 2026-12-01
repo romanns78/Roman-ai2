@@ -972,33 +972,45 @@ const captionsOnly = captionStart >= 0
 
 
 
-const qcPrompt = `
-Roman AI QC v1.5. Review EVERY caption.
 
-Score each from 0-100:
+const qcPrompt = `
+Roman AI QC v1.6. Review EVERY caption.
+
+SCORES:
 Accuracy 30, Hook 15, Originality 15, Sales 15, CTA 15, Platform 10.
 
-RULES:
-- Compare factual claims with supplied product details.
-- Flag invented features, materials, prices, discounts, reviews and availability.
-- Missing information alone is not an error.
+SOURCE RULES:
+- Treat the supplied brand name, product name and product details as verified input.
+- Do not mark supplied information as unverified.
+- Flag factual claims that go beyond supplied information.
+- Missing optional details are not errors.
 - Distinguish creative language from factual claims.
-- "Don't sleep on this" is not proof of limited stock.
-- Do not automatically give perfect accuracy scores.
-- Explain uncertainty and deductions.
-- Apply equal scoring standards.
-- A clear shopping instruction is a complete CTA.
+- Do not treat phrases like "don't sleep on this" as proof of limited stock.
+
+CTA RULES:
+- Read the complete original CTA before scoring it.
+- Quote the exact CTA when reporting a CTA problem.
+- Never claim text is truncated unless the supplied caption actually ends mid-sentence or is incomplete.
+- "Shop the link in our bio" and similar clear shopping instructions are complete CTAs.
+- Do not invent missing words or errors.
+
+SCORING:
+- Apply consistent standards to every caption.
+- Explain every deduction.
+- Do not automatically award perfect accuracy scores.
 - Never invent facts in suggestions.
 - Do not rewrite captions.
 
 RETURN:
-Individual category scores, caption totals, warnings, improvements, overall average and FINAL STATUS: APPROVED or REJECTED. Explain rejection reasons.
+Individual category scores, total per caption, exact warnings, improvements, overall average and FINAL STATUS: APPROVED or REJECTED.
 
-Reject unsupported factual claims, not missing optional details.
+Reject only for genuine unsupported factual claims or genuinely incomplete captions/CTAs.
+Do not reject for missing optional information.
 
 CAPTIONS:
 ${captionsOnly}
 `;
+
 
 
 
