@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b0e14">
+<title>Roman AI — JARVIS Content Engine</title>
+<style>
+
+:root{color-scheme:light;--bg:#f5f5f7;--panel:rgba(255,255,255,.88);--panel2:#f0f0f5;--line:#e5e5eb;--text:#17171b;--muted:#777783;--accent:#635bff;--green:#16845b;--red:#c93636;--shadow:0 8px 28px rgba(22,22,40,.055)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#e9e8ff 0,transparent 35%),var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif;letter-spacing:-.012em}button,input,textarea,select{font:inherit}button{cursor:pointer;border:0;transition:transform .15s ease,background .15s ease,box-shadow .15s ease}button:active{transform:scale(.98)}.app{display:flex;min-height:100vh}.sidebar{width:248px;background:rgba(255,255,255,.72);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-right:1px solid rgba(220,220,230,.8);padding:28px 16px;flex-shrink:0;position:sticky;top:0;height:100vh}.logo{font-size:25px;font-weight:800;letter-spacing:-1.2px;margin:5px 12px}.logo span{color:var(--accent)}.tagline{color:var(--muted);font-size:12px;margin:4px 12px 32px}.nav{display:grid;gap:6px}.nav a,.nav button{display:block;text-decoration:none;background:transparent;color:#6e6e78;text-align:left;padding:12px 14px;border-radius:12px;font-size:14px}.nav a:hover,.nav button.active{background:#ecebff;color:#4c46d9;font-weight:600}.main{flex:1;min-width:0;padding:36px clamp(20px,4vw,56px);max-width:1500px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:30px}.topbar h1{font-size:clamp(25px,3vw,34px);letter-spacing:-1.1px;margin:0;font-weight:750}.status{color:#16845b;font-size:11px;font-weight:700;letter-spacing:.04em;background:#e3f5ec;padding:9px 13px;border-radius:30px}.welcome{padding:34px;border-radius:24px;background:linear-gradient(125deg,#fff 0%,#f0efff 100%);border:1px solid #e5e3fa;margin-bottom:22px;box-shadow:var(--shadow)}.welcome h2{font-size:clamp(27px,4vw,39px);letter-spacing:-1.5px;margin:0 0 12px;font-weight:750}.welcome p{color:#686875;margin:0;line-height:1.7;max-width:780px}.card{background:var(--panel);backdrop-filter:blur(18px);border:1px solid rgba(225,225,233,.9);border-radius:21px;padding:25px;margin-bottom:20px;min-width:0;box-shadow:var(--shadow)}.card h2,.card h3{margin:0 0 15px;letter-spacing:-.5px;font-size:21px}.card p{color:var(--muted);line-height:1.65}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.field{margin-bottom:18px}label{display:block;color:#51515d;font-size:13px;font-weight:600;margin-bottom:9px}input,textarea,select{width:100%;padding:14px 15px;color:#22222a;background:#fbfbfd;border:1px solid #dedee6;border-radius:13px;outline:none;transition:border .15s,box-shadow .15s}input:focus,textarea:focus,select:focus{border-color:#827bff;box-shadow:0 0 0 4px rgba(99,91,255,.12)}textarea{resize:vertical;min-height:115px;line-height:1.55}select option{background:white}.primary{background:var(--accent);color:white;border-radius:13px;padding:14px 20px;font-weight:700;box-shadow:0 5px 12px rgba(99,91,255,.18)}.primary:hover{background:#5149ed;box-shadow:0 7px 17px rgba(99,91,255,.24)}.secondary{background:#f2f2f7;color:#33333c;border:1px solid #e3e3eb;border-radius:12px;padding:11px 15px;font-weight:600}.secondary:hover{background:#e9e9f2}.result{background:#fafafe;border:1px solid #e4e4ed;border-radius:15px;padding:18px;margin-top:17px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.75;color:#292933}.result:empty{display:none}.toolbar{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}.small{color:var(--muted);font-size:12px}.notice{padding:15px 17px;border-radius:14px;background:#efedff;color:#4d47a7;border:1px solid #e2dfff;margin:14px 0 20px;line-height:1.6}.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}.mobile-nav{display:none}button:disabled{opacity:.5;cursor:not-allowed}footer{color:var(--muted);font-size:12px;text-align:center;margin:40px 0 15px}
+@media(max-width:850px){.sidebar{width:205px;padding:22px 12px}.main{padding:25px 20px}}
+@media(max-width:600px){.app{display:block;padding-bottom:76px}.sidebar{display:none}.main{padding:18px 15px}.topbar{margin-bottom:19px}.topbar h1{font-size:23px}.welcome{padding:24px 21px;border-radius:20px}.card{padding:20px 17px;border-radius:18px}.grid,.two{grid-template-columns:1fr;gap:0}.mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:10;background:rgba(255,255,255,.9);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border-top:1px solid #e3e3eb;justify-content:space-around;padding:10px 3px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -4px 18px rgba(0,0,0,.04)}.mobile-nav a{color:#777783;text-decoration:none;font-size:10px;padding:7px 3px;text-align:center}.mobile-nav a.active{color:var(--accent);font-weight:700}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}button{transition:none}}
+
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+ <div class="logo">ROMAN<span> AI</span></div><div class="tagline">JARVIS Creative Command</div>
+ <nav class="nav">
+  <a href="https://romanns78.github.io/Roman-ai2/">← Main Roman AI</a>
+  <button class="active" data-scroll="engine">✦ Content Engine</button>
+  <button data-scroll="concepts">◎ Concept Lab</button>
+  <button data-scroll="script">▣ Script & Scenes</button>
+  <button data-scroll="qc">✓ Quality Control</button>
+  <button data-scroll="learn">↗ Performance Learning</button>
+ </nav>
+</aside>
+<main class="main">
+<header class="topbar"><h1>JARVIS Content Engine</h1><div class="status">● ENGINE READY</div></header>
+<section id="engine">
+ <div class="welcome"><h2>Make content worth watching.</h2><p>Explore niches, design curiosity-driven concepts, build immersive short videos, and run a quality review before production. JARVIS develops hypotheses to test—not fake promises of viral success.</p></div>
+ <div class="notice">Best workflow: generate a concept batch → choose the strongest idea → build its script and scene plan → run QC → produce and publish → record actual performance.</div>
+ <div class="card" id="quickCreateCard">
+  <h2>Quick Create <span style="font-size:13px;color:var(--accent);font-weight:650">ONE PROMPT · FULL PACKAGE</span></h2>
+  <p>Just tell JARVIS what you want. It chooses the creative direction and builds the content package for you. You can leave the detailed tools below untouched.</p>
+  <div class="field"><label for="quickPrompt">What should JARVIS create?</label><textarea id="quickPrompt" style="min-height:145px" placeholder="Example: Make a visually incredible 40-second video about a strange ocean mystery. Start with a powerful hook, build suspense, and end with a reveal people will want to share. Choose the best format and handle the rest."></textarea></div>
+  <button class="primary" id="quickCreate">Create my full content package ✦</button>
+  <div class="result" id="quickResult"></div>
+  <div class="toolbar"><button class="secondary" id="copyQuick">Copy full package</button><button class="secondary" id="quickQC">Run another QC review</button></div>
+  <p class="small">JARVIS uses sensible defaults: short-form video, vertical format, strong hook, curiosity, escalating beats, satisfying payoff, practical production notes, and a quality check. Routine details are inferred for you.</p>
+ </div>
+ <div class="card">
+  <h2>Discovery & Concept Generator</h2>
+  <div class="two">
+   <div class="field"><label>Content strategy</label><select id="strategy"><option value="multi">Multi-niche discovery — test several lanes</option><option value="visual">Visual awe first</option><option value="intellectual">Mystery / intellectual fascination</option><option value="story">Original fantasy or sci-fi micro-story</option><option value="facts">Fact-based explainer (verify facts)</option><option value="build">Craft, experiment, or transformation</option></select></div>
+   <div class="field"><label>Video platform</label><select id="platform"><option>TikTok / Reels / Shorts</option><option>YouTube Shorts</option><option>Instagram Reels</option><option>TikTok</option><option>YouTube long-form</option></select></div>
+   <div class="field"><label>Approximate length</label><select id="duration"><option>20–30 seconds</option><option selected>30–45 seconds</option><option>45–60 seconds</option><option>60–90 seconds</option><option>2–5 minutes</option></select></div>
+   <div class="field"><label>Creative balance</label><select id="balance"><option>Equal visual wonder and intellectual intrigue</option><option>Mostly visual spectacle</option><option>Mostly clever mystery / surprising explanation</option><option>Emotional story with a powerful reveal</option></select></div>
+  </div>
+  <div class="field"><label>Topic, audience, constraints, or starting thought (optional)</label><textarea id="seed" placeholder="Example: an impossible-looking fantasy duel where the rules of gravity are revealed gradually. Or let JARVIS explore broadly."></textarea></div>
+  <div class="field"><label>Number of concepts</label><select id="count"><option>5</option><option selected>8</option><option>10</option></select></div>
+  <button class="primary" id="generateConcepts">Generate concepts ✦</button><div class="result" id="conceptResult"></div>
+  <div class="toolbar"><button class="secondary" id="copyConcepts">Copy concepts</button></div>
+ </div>
+</section>
+<section id="concepts">
+ <div class="card">
+  <h2>Concept → Production Brief</h2><p>Paste one selected idea from the concept batch. JARVIS will turn it into a tightly paced, producible video plan.</p>
+  <div class="field"><label>Selected concept</label><textarea id="chosenConcept" placeholder="Paste your chosen concept here, including its hook and payoff."></textarea></div>
+  <div class="field"><label>Production approach</label><select id="production"><option>AI-generated visuals + voiceover + editing</option><option>Phone-shot real footage</option><option>Animation / motion graphics</option><option>Mixed media with practical footage</option><option>Storyboard first; production method undecided</option></select></div>
+  <div class="field"><label>Visual consistency / production limits</label><textarea id="limits" placeholder="Example: vertical 9:16, few characters, recurring visual design, avoid complex hand movements, no paid software."></textarea></div>
+  <button class="primary" id="buildBrief">Build script & scene plan</button><div class="result" id="briefResult"></div><div class="toolbar"><button class="secondary" id="copyBrief">Copy production brief</button><button class="secondary" id="sendToQC">Send brief to QC</button></div>
+ </div>
+</section>
+<section id="script">
+ <div class="card">
+  <h2>Hook & Immersion Lab</h2><p>Improve a draft without losing its core idea. JARVIS should identify weak beats and give a revised version with clear visual direction.</p>
+  <div class="field"><label>Draft script, storyboard, or concept</label><textarea id="draft" placeholder="Paste a draft or rough outline."></textarea></div>
+  <div class="field"><label>What should be improved?</label><select id="improve"><option>Hook, pacing, escalation, payoff, and visual clarity</option><option>Make the visuals more astonishing and memorable</option><option>Make the idea more intellectually fascinating</option><option>Make it easier and cheaper to produce</option><option>Improve emotional impact and story logic</option></select></div>
+  <button class="primary" id="improveDraft">Improve draft</button><div class="result" id="draftResult"></div><div class="toolbar"><button class="secondary" id="copyDraft">Copy improved draft</button></div>
+ </div>
+</section>
+<section id="qc">
+ <div class="card">
+  <h2>Content Quality Control</h2><p>Review for watchability, clarity, originality, payoff, production feasibility, and factual reliability. This is a structured critique—not a guarantee of audience response.</p>
+  <div class="field"><label>Content to review</label><textarea id="qcInput" placeholder="Paste the concept, script, or production plan."></textarea></div>
+  <button class="primary" id="runQC">Run JARVIS QC</button><div class="result" id="qcResult"></div><div class="toolbar"><button class="secondary" id="copyQC">Copy QC report</button></div>
+ </div>
+</section>
+<section id="learn">
+ <div class="card">
+  <h2>Performance Learning Log</h2><p>Use actual analytics to identify patterns. Don't claim a video succeeded or failed without data. This log stays in this browser and can be backed up manually.</p>
+  <div class="two">
+   <div class="field"><label>Video / concept label</label><input id="videoLabel" placeholder="Concept or published video"></div>
+   <div class="field"><label>Platform</label><select id="logPlatform"><option>TikTok</option><option>YouTube Shorts</option><option>Instagram Reels</option><option>Other</option></select></div>
+   <div class="field"><label>Views</label><input id="views" type="number" min="0" placeholder="0"></div>
+   <div class="field"><label>Average watch time (seconds)</label><input id="watch" type="number" min="0" step="0.1" placeholder="0"></div>
+   <div class="field"><label>Video length (seconds)</label><input id="videoLength" type="number" min="1" step="0.1" placeholder="0"></div>
+   <div class="field"><label>Shares</label><input id="shares" type="number" min="0" placeholder="0"></div>
+   <div class="field"><label>Comments</label><input id="comments" type="number" min="0" placeholder="0"></div>
+   <div class="field"><label>Likes</label><input id="likes" type="number" min="0" placeholder="0"></div>
+  </div>
+  <div class="field"><label>What did you notice? (hook, niche, pacing, payoff, production notes)</label><textarea id="observations"></textarea></div>
+  <button class="primary" id="saveMetric">Save performance entry</button>
+  <div class="result" id="metricResult"></div>
+  <div class="toolbar"><button class="secondary" id="analyzeMetrics">Analyze saved performance</button><button class="secondary" id="exportMetrics">Export log</button><button class="secondary" id="clearMetrics">Clear log</button></div>
+  <div class="result" id="learningResult"></div><div id="metricList"></div>
+ </div>
+</section>
+<footer>ROMAN AI · JARVIS Creative Engine · Learn from real results</footer>
+</main>
+</div>
+<nav class="mobile-nav">
+ <a class="active" href="#engine" data-scroll="engine">✦<br>Engine</a><a href="#concepts" data-scroll="concepts">◎<br>Concept</a><a href="#script" data-scroll="script">▣<br>Script</a><a href="#qc" data-scroll="qc">✓<br>QC</a><a href="#learn" data-scroll="learn">↗<br>Learn</a>
+</nav>
+<script>
+const API_URL="https://roman-ai-api.princevalor144.workers.dev/";
+const LOG_KEY="roman-ai-jarvis-performance-v1";
+let performanceLog=loadLog();
+function loadLog(){try{const x=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");return Array.isArray(x)?x:[]}catch{return []}}
+function saveLog(){localStorage.setItem(LOG_KEY,JSON.stringify(performanceLog));renderLog()}
+async function askJarvis(prompt){const r=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({mode:"jarvis",prompt})});let p;try{p=await r.json()}catch{throw new Error("Worker returned invalid JSON.")}if(!r.ok)throw new Error(p.error||"AI request failed.");const answer=typeof p.result==="string"?p.result:typeof p.response==="string"?p.response:"";if(!answer)throw new Error("AI returned an empty result.");return answer}
+function val(id){return document.getElementById(id).value.trim()}
+function setBusy(id,busy,text){const e=document.getElementById(id);e.disabled=busy;e.textContent=busy?text:e.dataset.original||e.textContent}
+function bindAI(buttonId,resultId,makePrompt,busyText){const b=document.getElementById(buttonId),r=document.getElementById(resultId);b.dataset.original=b.textContent;b.addEventListener("click",async()=>{const prompt=makePrompt();if(!prompt.trim()){alert("Add some information first.");return}b.disabled=true;b.textContent=busyText;r.textContent="JARVIS is working…";try{r.textContent=await askJarvis(prompt)}catch(e){r.textContent="ERROR: "+e.message+"\n\nCheck that the Worker replacement is deployed and the AI binding is enabled."}finally{b.disabled=false;b.textContent=b.dataset.original}})}
+const quickButton=document.getElementById("quickCreate");
+quickButton.dataset.original=quickButton.textContent;
+quickButton.addEventListener("click",async()=>{
+ const request=val("quickPrompt");
+ if(!request){document.getElementById("quickResult").textContent="Tell JARVIS what you want it to create, or give it a topic to explore.";return}
+ const result=document.getElementById("quickResult");quickButton.disabled=true;quickButton.textContent="Creating your full package…";result.textContent="JARVIS is choosing a creative direction, writing the script, planning the scenes, and checking the result. This may take a little while…";
+ const prompt=`Act as JARVIS, an expert creative director, short-form video writer, visual storyteller, and quality-control editor. The user gives ONE brief and does not want to fill out forms. Infer sensible defaults and complete the work without asking for routine details.\nUSER REQUEST: ${request}\n\nCreate one complete content package in this order: 1) chosen niche, format, target platform, estimated duration and why; 2) title and one-line promise; 3) first-second visual/audio/text hook; 4) full concise voiceover/dialogue/script; 5) timed scene-by-scene plan with visuals, camera/framing, movement, transitions, sound, on-screen text and editing notes; 6) curiosity/escalation map and satisfying payoff; 7) practical asset/production checklist with free or low-cost approach where possible; 8) caption and CTA; 9) quality review scoring hook, clarity, originality, pacing, payoff, factual reliability and feasibility out of 10, with specific fixes; 10) final status READY or REVISE and the improved version if needed. Make strong creative choices instead of giving the user a menu. Label fictional ideas clearly and do not invent facts, product features, statistics, or guarantees of virality. Avoid generic AI-slop phrasing, make every beat purposeful, and keep production achievable. If the request is broad, choose an exciting direction and proceed.`;
+ try{result.textContent=await askJarvis(prompt)}catch(e){result.textContent="ERROR: "+e.message+"\n\nCheck that the upgraded Worker is deployed and the AI binding is enabled."}finally{quickButton.disabled=false;quickButton.textContent=quickButton.dataset.original}
+});
+document.getElementById("copyQuick").onclick=()=>copy("quickResult");
+document.getElementById("quickQC").onclick=()=>{const text=document.getElementById("quickResult").textContent;if(!text){alert("Create a package first.");return}document.getElementById("qcInput").value=text;document.getElementById("qc").scrollIntoView({behavior:"smooth"});document.getElementById("runQC").click()};
+bindAI("generateConcepts","conceptResult",()=>`Create ${val("count")} distinct short-form video concepts.
+Strategy: ${val("strategy")}. Platform: ${val("platform")}. Length: ${val("duration")}.
+Creative balance: ${val("balance")}. User seed / constraints: ${val("seed")||"Explore across multiple niches without a supplied topic."}
+For each concept include: concept title; niche; 1-second hook (visual + audio/text); curiosity question; escalating beats; final payoff; share/return reason hypothesis; difficulty; factual or fictional label; and what to test.
+Diversify concepts meaningfully across niches. Avoid superficial variations of one idea.`, "Exploring niches…");
+bindAI("buildBrief","briefResult",()=>`Turn this selected concept into a polished production brief.
+Concept: ${val("chosenConcept")}
+Production approach: ${val("production")}
+Constraints: ${val("limits")||"Keep it achievable and specific."}
+Create: target duration and aspect ratio; one-sentence promise; complete concise voiceover/dialogue; scene-by-scene timeline with seconds; visuals, framing/camera movement, motion, transition, sound/music direction, and on-screen text for each scene; character/prop/location continuity notes; asset list; editing instructions; first-frame hook; payoff; final QC checklist. Use original elements and do not imitate a named franchise. Make the plan feasible for the chosen production method.`, "Building scenes…");
+bindAI("improveDraft","draftResult",()=>`Improve this draft for: ${val("improve")}.
+Draft: ${val("draft")}
+Return a concise diagnosis, revised complete version, beat-by-beat changes, and any factual or production risks. Preserve the core premise but make it more specific, gripping, and rewarding.`, "Improving draft…");
+bindAI("runQC","qcResult",()=>`Perform JARVIS Content QC on this material:
+${val("qcInput")}
+Score 1-10 for hook, curiosity, pacing/escalation, clarity, payoff, originality, factual reliability, production feasibility, and share/return potential hypothesis. Explain scores; flag unsupported factual claims, copyright imitation risk, weak or confusing beats, and production pitfalls. Give specific fixes. Final verdict: READY, REVISE, or REJECT. Do not pretend these scores predict guaranteed views.`, "Reviewing quality…");
+function copy(id){const t=document.getElementById(id).textContent||document.getElementById(id).value;if(!t){alert("Nothing to copy yet.");return}navigator.clipboard.writeText(t).then(()=>alert("Copied.")).catch(()=>alert("Copy unavailable; select the text manually."))}
+document.getElementById("copyConcepts").onclick=()=>copy("conceptResult");
+document.getElementById("copyBrief").onclick=()=>copy("briefResult");
+document.getElementById("copyDraft").onclick=()=>copy("draftResult");
+document.getElementById("copyQC").onclick=()=>copy("qcResult");
+document.getElementById("sendToQC").onclick=()=>{document.getElementById("qcInput").value=val("briefResult");document.getElementById("qc").scrollIntoView({behavior:"smooth"})};
+document.querySelectorAll("[data-scroll]").forEach(b=>b.addEventListener("click",()=>{document.getElementById(b.dataset.scroll).scrollIntoView({behavior:"smooth"});document.querySelectorAll("[data-scroll]").forEach(x=>x.classList.toggle("active",x.dataset.scroll===b.dataset.scroll))}));
+document.getElementById("saveMetric").onclick=()=>{const label=val("videoLabel");if(!label){alert("Add a video or concept label.");return}const entry={id:Date.now(),label,platform:val("logPlatform"),views:Number(val("views")||0),watch:Number(val("watch")||0),length:Number(val("videoLength")||0),shares:Number(val("shares")||0),comments:Number(val("comments")||0),likes:Number(val("likes")||0),notes:val("observations"),date:new Date().toLocaleDateString()};if(entry.views<0||entry.watch<0||entry.length<0||entry.shares<0||entry.comments<0||entry.likes<0){alert("Metrics cannot be negative.");return}performanceLog.unshift(entry);saveLog();document.getElementById("metricResult").textContent="Saved. "+(entry.length>0?`Average watch time is ${entry.watch}s of ${entry.length}s (${Math.round(entry.watch/entry.length*100)}% average viewed).`:"Add video length to calculate average viewed.");};
+document.getElementById("analyzeMetrics").onclick=async()=>{if(!performanceLog.length){alert("Save at least one entry first.");return}const out=document.getElementById("learningResult");out.textContent="Analyzing saved results…";try{out.textContent=await askJarvis(`Analyze these actual performance entries. Find cautious patterns, compare entries only where metrics are comparable, identify promising tests, and propose 3 next experiments. Don't claim causation from small samples or infer data not present. Data:\n${JSON.stringify(performanceLog.slice(0,50))}`)}catch(e){out.textContent="Analysis error: "+e.message}};
+document.getElementById("exportMetrics").onclick=()=>{const blob=new Blob([JSON.stringify(performanceLog,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="roman-ai-jarvis-performance.json";a.click();URL.revokeObjectURL(url)};
+document.getElementById("clearMetrics").onclick=()=>{if(confirm("Delete all saved JARVIS performance entries from this browser?")){performanceLog=[];saveLog();document.getElementById("learningResult").textContent=""}};
+function renderLog(){document.getElementById("metricList").innerHTML=performanceLog.slice(0,20).map(x=>`<div class="card"><strong>${escapeHTML(x.label)}</strong><p class="small">${escapeHTML(x.platform)} · ${escapeHTML(x.date)} · Views ${x.views} · Avg watch ${x.watch}s · Shares ${x.shares} · Likes ${x.likes} · Comments ${x.comments}</p><p>${escapeHTML(x.notes)}</p></div>`).join("")}
+function escapeHTML(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+renderLog();
+</script>
+</body>
+</html>
